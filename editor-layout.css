@@ -58,9 +58,7 @@ body.preview-expanded { overflow:hidden; }
   .step-view-footer { flex-wrap:wrap; gap:12px; }
   .step3-preview-card.is-expanded { inset:0 auto auto 0; width:100vw; height:100dvh; border-radius:0; padding:12px; }
 }
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { animation:none!important; transition:none!important; }
-}
+/* Como AuraMusic, el Studio ignora el ajuste de Windows "reducir animaciones": las animaciones son parte del editor. */
 /* El trazo solo existe en la escena "Trazo"; en cualquier otra queda oculto aunque llegue CSS viejo en caché. */
 .cinema-brat-stage:not([data-layout="scribble"]) .cinema-brat-scribble { display:none; }
 
@@ -125,3 +123,21 @@ body.preview-expanded { overflow:hidden; }
 .expression-seek { padding:7px 12px; border:0; background:transparent; color:#e8eef8; font:600 12px ui-monospace,monospace; cursor:pointer; }
 .expression-remove { padding:7px 10px; border:0; border-left:1px solid #ffffff1f; background:transparent; color:#ff9bac; cursor:pointer; }
 .expressions-empty { border:0 !important; background:transparent !important; color:#8a97ab; font-size:12px; }
+
+/* Animaciones de la interfaz: vistas, pasos, ventanas y tarjetas entran con suavidad. */
+.app-view.active, .step-view.active { animation:auraViewIn .32s cubic-bezier(.22,1,.36,1); }
+.modal-card { animation:auraModalIn .28s cubic-bezier(.22,1.2,.36,1); }
+.modal-backdrop { animation:auraFade .2s ease-out; }
+.library-card { animation:auraCardIn .45s cubic-bezier(.22,1,.36,1) backwards; }
+.library-card:nth-child(2) { animation-delay:.04s; } .library-card:nth-child(3) { animation-delay:.08s; }
+.library-card:nth-child(4) { animation-delay:.12s; } .library-card:nth-child(5) { animation-delay:.16s; }
+.library-card:nth-child(6) { animation-delay:.2s; } .library-card:nth-child(n+7) { animation-delay:.24s; }
+.library-card:active { transform:translateY(-1px) scale(.98); }
+.step-btn, .w2-btn, .w2-seg, .btn-edit { transition:transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.step-btn:active, .w2-btn:active:not(:disabled), .w2-seg:active, .btn-edit:active { transform:scale(.95); }
+.step-btn.active { animation:auraStepPop .35s cubic-bezier(.22,1.4,.36,1); }
+@keyframes auraViewIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes auraModalIn { from { opacity:0; transform:translateY(14px) scale(.96); } to { opacity:1; transform:none; } }
+@keyframes auraFade { from { opacity:0; } to { opacity:1; } }
+@keyframes auraCardIn { from { opacity:0; transform:translateY(16px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes auraStepPop { 0% { transform:scale(.92); } 60% { transform:scale(1.06); } 100% { transform:scale(1); } }

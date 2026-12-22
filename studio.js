@@ -1427,7 +1427,7 @@
 
   function triggerStageBeatHit(is808 = true) {
     const stage = document.getElementById('step3-cinema-stage');
-    if (!stage || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    if (!stage || document.hidden ||
         getActiveKeyframeAtTime(state.currentTime)?.shake === false) return;
     clearPreviewBeat();
     stage.dataset.beat = 'hit';
@@ -1744,8 +1744,7 @@
       });
       words = stageText.querySelectorAll('.brat-word');
     }
-    const animateFew = allowAnimation && count - previousCount > 0 && count - previousCount <= 2 &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animateFew = allowAnimation && count - previousCount > 0 && count - previousCount <= 2;
     words.forEach((span, i) => {
       const revealed = i < count;
       const wasHidden = span.classList.contains('is-hidden');
