@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-24T19:25:14.792Z",
+  "updatedAt": "2026-12-22T17:17:07.660Z",
   "tracks": [
     {
       "fileName": "charli_xcx_360.json",
@@ -16,7 +16,7 @@
       "title": "Lucia (La Jangada)",
       "artist": "Milo J",
       "videoId": "4byO3z6mORs",
-      "duration": 194,
+      "duration": 195,
       "linesCount": 32,
       "hasBratEffects": true,
       "humanReviewed": false
@@ -40,6 +40,16 @@
       "linesCount": 34,
       "hasBratEffects": true,
       "humanReviewed": true
+    },
+    {
+      "fileName": "young_cister_kreamly_qloo.json",
+      "title": "QLOO*",
+      "artist": "Young Cister, Kreamly",
+      "videoId": "F9viEDm36uk",
+      "duration": 149,
+      "linesCount": 54,
+      "hasBratEffects": true,
+      "humanReviewed": false
     }
   ]
 }
