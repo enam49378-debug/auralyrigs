@@ -436,7 +436,10 @@
     const track = state.currentTrack;
     if (!track?.title) return;
     try {
-      const result = await fetchLrclibLyrics(track.title, track.artist, state.duration);
+      // La ficha pública indica el registro exacto de LRCLIB de sus tiempos: se usa antes que cualquier búsqueda,
+      // igual que AuraMusic. Buscar por nombre puede traer otra versión (videoclip, otra intro).
+      const result = (track.timing?.lrclibId && await fetchLrclibById(track.timing.lrclibId, state.duration))
+        || await fetchLrclibLyrics(track.title, track.artist, state.duration);
       if (generation !== openTrackGeneration || state.currentTrack !== track || track.lines.length) return;
       if (!result?.lines?.length) return;
       if (track.timing && window.AuraMusic?.PublishedTiming) {
@@ -1919,6 +1922,26 @@
     }
 
     return null;
+  }
+
+  async function fetchLrclibById(id, duration) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
+      const res = await fetch(`https://lrclib.net/api/get/${encodeURIComponent(id)}`, { signal: controller.signal });
+      clearTimeout(timeoutId);
+      if (!res.ok) return null;
+      const d = await res.json();
+      if (!d?.syncedLyrics) return null;
+      return {
+        lines: parseLrcLyrics(d.syncedLyrics, duration || d.duration || 180),
+        foundTrackName: d.trackName,
+        foundArtistName: d.artistName,
+        isSynced: true
+      };
+    } catch (_) {
+      return null;
+    }
   }
 
   function parsePlainLyrics(plainText, totalDuration = 180) {
