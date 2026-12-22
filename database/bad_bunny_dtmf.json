@@ -526,6 +526,12 @@
           "entry": "stamp",
           "shake": true
         }
+      ],
+      "photos": [
+        {
+          "t": 49.03,
+          "end": 49.68
+        }
       ]
     },
     "expressions": [

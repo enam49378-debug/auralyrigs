@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="studio.css?v=2.0.6">
-  <link rel="stylesheet" href="editor-layout.css?v=2.0.6">
+  <link rel="stylesheet" href="studio.css?v=2.0.7">
+  <link rel="stylesheet" href="editor-layout.css?v=2.0.7">
 </head>
 <body class="studio-body">
 
@@ -362,7 +362,9 @@
               <button id="btn-auto-section-keyframes" class="btn-secondary-micro">
                 ✨ Auto-generar por Secciones
               </button>
+              <button id="btn-step3-add-photo" class="btn-secondary-micro" title="Destello de cámara en el segundo actual">📸 Foto [F]</button>
               <button id="btn-step3-clear-beats" class="btn-text-danger">Limpiar Beats</button>
+              <button id="btn-step3-clear-photos" class="btn-text-danger">Limpiar Fotos</button>
             </div>
           </div>
 
@@ -379,6 +381,7 @@
                   <span class="ve-timeline-legend"><span class="legend-dot color-dot"></span> Color & Fondo</span>
                   <span class="ve-timeline-legend"><span class="legend-dot scene-dot"></span> Layout Cinético</span>
                   <span class="ve-timeline-legend"><span class="legend-dot beat-dot"></span> Beats 808</span>
+                  <span class="ve-timeline-legend"><span class="legend-dot photo-dot"></span> Fotos</span>
                 </div>
               </div>
 
@@ -390,6 +393,7 @@
                   <div class="ve-track-label">🎨 Color</div>
                   <div class="ve-track-label">⚡ Layout</div>
                   <div class="ve-track-label">💥 808</div>
+                  <div class="ve-track-label">📸 Foto</div>
                 </div>
 
                 <!-- Right Tracks Area with Playhead Needle, Ruler & Lanes -->
@@ -411,6 +415,9 @@
 
                   <!-- Track 3: 808 Bass Hits Lane -->
                   <div class="ve-track-lane" id="ve-lane-beats"></div>
+
+                  <!-- Track 4: Fotos (destello de cámara) -->
+                  <div class="ve-track-lane" id="ve-lane-photos"></div>
                 </div>
               </div>
             </div>
@@ -520,6 +527,7 @@
                 <!-- Authentic AuraMusic Brat Cinema Stage -->
                 <div role="region" aria-label="Vista previa de Brat" class="cinema-live-stage cinema-brat-stage" id="step3-cinema-stage" data-lyrics-theme="brat" data-brat-palette="lime" data-layout="impact" data-variant="plain" data-entry="rise">
                   <div class="cinema-brat-noise" id="cinema-brat-noise"></div>
+                  <div class="cinema-brat-photo" aria-hidden="true"><i class="photo-corner tl"></i><i class="photo-corner tr"></i><i class="photo-corner bl"></i><i class="photo-corner br"></i><span class="photo-flash"></span></div>
                   <div class="cinema-brat-center" id="step3-stage-center-box">
                     <div class="cinema-brat-text" id="step3-stage-brat-text" data-brat-count="0">
                       <span class="brat-word brat-word--active"><span class="brat-word-ink">TE</span></span>
@@ -669,11 +677,11 @@
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
   <!-- Main Studio App Engine -->
-  <script src="brat-effects.js?v=2.0.6"></script>
-  <script src="lyrics-timing.js?v=2.0.6"></script>
-  <script src="brat-scenes.js?v=2.0.6"></script>
-  <script src="published-timing.js?v=2.0.6"></script>
-  <script src="expressions.js?v=2.0.6"></script>
-  <script src="studio.js?v=2.0.6"></script>
+  <script src="brat-effects.js?v=2.0.7"></script>
+  <script src="lyrics-timing.js?v=2.0.7"></script>
+  <script src="brat-scenes.js?v=2.0.7"></script>
+  <script src="published-timing.js?v=2.0.7"></script>
+  <script src="expressions.js?v=2.0.7"></script>
+  <script src="studio.js?v=2.0.7"></script>
 </body>
 </html>

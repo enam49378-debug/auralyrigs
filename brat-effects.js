@@ -46,9 +46,19 @@
     const bassBeats = [...new Set((Array.isArray(input.bassBeats)?input.bassBeats:[])
       .map(time).filter(value=>value!==null && value<=limit))].sort((a,b)=>a-b);
     const speed = Number(input.kineticSpeed);
+    // Fotos: destello de cámara entre `t` y `end` (por defecto 0,6 s, como mucho 3 s). Sin repetir inicio.
+    const shots = new Map();
+    for (const item of Array.isArray(input.photos)?input.photos:[]) {
+      const start = time(item && typeof item==='object' ? item.t ?? item.time : item);
+      if (start===null || start>limit) continue;
+      let end = time(item && typeof item==='object' ? item.end : null);
+      if (end===null || end<=start) end = Math.round((start+.6)*100)/100;
+      shots.set(start,{t:start,end:Math.min(end,Math.round((start+3)*100)/100,limit)});
+    }
+    const photos = [...shots.values()].sort((a,b)=>a.t-b.t);
     return {theme:'brat',palette,bassBeats,
       kineticSpeed:Number.isFinite(speed)&&speed>0 ? Math.min(3,Math.max(.25,speed)) : 1.15,
-      keyframes:frames};
+      keyframes:frames,photos};
   }
   function active(frames, position) {
     let selected=null;
@@ -65,7 +75,12 @@
     }
     return -1;
   }
-  const api=Object.freeze({palettes,layouts,variants,entries,keyframes,normalize,active,crossedBeat});
+  // Foto activa en `position` (o null): la escena se muestra como una foto mientras dura.
+  function activePhoto(photos, position) {
+    for (const photo of photos || []) { if (photo.t>position) break; if (position<photo.end) return photo; }
+    return null;
+  }
+  const api=Object.freeze({palettes,layouts,variants,entries,keyframes,normalize,active,crossedBeat,activePhoto});
   if (typeof module==='object' && module.exports) module.exports=api;
   else root.AuraLyricsEffects=api;
 })(typeof window==='undefined'?globalThis:window);

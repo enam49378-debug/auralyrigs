@@ -46,3 +46,10 @@ test('crossedBeat catches a beat between two coarse clock readings and never rep
   assert.equal(effects.crossedBeat(beats,-1,3),-1);
   assert.equal(effects.crossedBeat([],0,1),-1);
 });
+test('photos keep a valid camera flash window and drop broken entries',()=>{
+  const normalized=effects.normalize({photos:[{t:49.03,end:49.68},{t:10},{t:20,end:5},{t:'x'},{t:-1},{t:30,end:60},{t:500}]},238);
+  assert.deepEqual(normalized.photos,[{t:10,end:10.6},{t:20,end:20.6},{t:30,end:33},{t:49.03,end:49.68}]);
+  assert.deepEqual(effects.normalize({}).photos,[]);
+  assert.equal(effects.activePhoto(normalized.photos,49.2).t,49.03);
+  assert.equal(effects.activePhoto(normalized.photos,49.7),null);
+});

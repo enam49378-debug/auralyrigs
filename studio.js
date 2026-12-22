@@ -1260,6 +1260,20 @@
         laneBeats.appendChild(marker);
       });
     }
+
+    // Fotos Lane: cada foto ocupa de su inicio a su final
+    const lanePhotos = document.getElementById('ve-lane-photos');
+    if (lanePhotos) {
+      lanePhotos.innerHTML = '';
+      (state.currentTrack?.effects?.photos || []).forEach(photo => {
+        const marker = document.createElement('div');
+        marker.className = 've-photo-marker';
+        marker.style.left = `${(photo.t / dur) * 100}%`;
+        marker.style.width = `max(6px, ${((photo.end - photo.t) / dur) * 100}%)`;
+        marker.title = `Foto de ${formatTime(photo.t)} a ${formatTime(photo.end)}`;
+        lanePhotos.appendChild(marker);
+      });
+    }
   }
 
   function renderKeyframeInspector() {
@@ -1421,6 +1435,40 @@
     }
   }
 
+  // Fotos: destello de cámara. Mientras dura, la escena se ve como una foto con visor.
+  function addPhotoStamp() {
+    if (!state.currentTrack) return;
+    const t = Math.round(state.currentTime * 100) / 100;
+    const photos = state.currentTrack.effects.photos || (state.currentTrack.effects.photos = []);
+    if (!photos.some(photo => photo.t === t)) {
+      photos.push({ t, end: Math.round((t + .6) * 100) / 100 });
+      photos.sort((a, b) => a.t - b.t);
+    }
+    lastPhotoStart = null;
+    checkPhotoAtTime(state.currentTime);
+    renderStep3Effects();
+  }
+
+  let lastPhotoStart = null;
+  let photoFlashTimer = null;
+  function checkPhotoAtTime(curT) {
+    const stage = document.getElementById('step3-cinema-stage');
+    if (!stage || !state.currentTrack) return;
+    const photo = BratEffects.activePhoto(state.currentTrack.effects.photos, curT);
+    if (!photo) {
+      if (stage.dataset.photo) { stage.removeAttribute('data-photo'); stage.removeAttribute('data-photo-flash'); }
+      lastPhotoStart = null;
+      return;
+    }
+    stage.dataset.photo = 'on';
+    if (lastPhotoStart !== photo.t) {
+      lastPhotoStart = photo.t;
+      stage.dataset.photoFlash = 'on';
+      if (photoFlashTimer !== null) clearTimeout(photoFlashTimer);
+      photoFlashTimer = setTimeout(() => { stage.removeAttribute('data-photo-flash'); photoFlashTimer = null; }, 420);
+    }
+  }
+
   function clearPreviewBeat() {
     if (previewBeatTimer !== null) clearTimeout(previewBeatTimer);
     previewBeatTimer = null;
@@ -1472,6 +1520,7 @@
             updateDockProgress(curT);
             checkAndHighlightLiveVerse(curT);
             checkAndTriggerBeats(curT);
+            checkPhotoAtTime(curT);
 
             // Actualización fluida de la línea de tiempo del editor de video en el Paso 3
             if (state.activeStep === 3) {
@@ -2694,6 +2743,9 @@
       } else if (e.code === 'KeyB') {
         e.preventDefault();
         addBassBeatStamp();
+      } else if (e.code === 'KeyF') {
+        e.preventDefault();
+        addPhotoStamp();
       } else if (e.code === 'KeyK') {
         e.preventDefault();
         if (state.activeStep === 3) {
@@ -2853,6 +2905,15 @@
       const kf = state.currentTrack?.effects?.keyframes?.[state.selectedKeyframeIndex];
       if (kf) kf.shake = e.target.checked;
       if (!e.target.checked) clearPreviewBeat();
+    });
+
+    document.getElementById('btn-step3-add-photo')?.addEventListener('click', addPhotoStamp);
+    document.getElementById('btn-step3-clear-photos')?.addEventListener('click', () => {
+      if (state.currentTrack) {
+        state.currentTrack.effects.photos = [];
+        checkPhotoAtTime(state.currentTime);
+        renderStep3Effects();
+      }
     });
 
     document.getElementById('btn-step3-clear-beats')?.addEventListener('click', () => {
